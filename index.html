@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VoxelCraft</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="menu" class="visible">
+      <div class="menu-card">
+        <div class="menu-header">
+          <span class="menu-badge">VoxelCraft</span>
+          <h1>Build your world</h1>
+        </div>
+
+        <form id="new-world-form" class="menu-form">
+          <label>
+            World name
+            <input id="world-name" type="text" maxlength="24" value="New World" />
+          </label>
+
+          <label>
+            Seed
+            <input id="seed" type="text" maxlength="20" placeholder="Random" />
+          </label>
+
+          <div class="menu-actions">
+            <button id="random-seed" type="button" class="secondary">Random seed</button>
+            <button id="create-world" type="submit">Create world</button>
+          </div>
+        </form>
+
+        <section class="settings-panel" aria-label="Graphics settings">
+          <label class="setting-control" for="fov-setting">
+            <span>Field of view <output id="fov-value">78</output></span>
+            <input id="fov-setting" type="range" min="60" max="110" step="1" value="78" />
+          </label>
+          <label class="setting-control" for="render-distance-setting">
+            <span>Render distance <output id="render-distance-value">50 chunks</output></span>
+            <input id="render-distance-setting" type="range" min="2" max="50" step="1" value="50" />
+          </label>
+          <label class="setting-control" for="texture-style-setting">
+            <span>Texture style</span>
+            <select id="texture-style-setting">
+              <option value="vibrant">Vibrant</option>
+              <option value="classic">Classic</option>
+              <option value="weathered">Weathered</option>
+            </select>
+          </label>
+          <label class="setting-control" for="texture-detail-setting">
+            <span>Texture resolution <output id="texture-detail-value">24 px / block</output></span>
+            <input id="texture-detail-setting" type="range" min="1" max="5" step="1" value="4" />
+          </label>
+        </section>
+
+        <div class="worlds-panel">
+          <div class="worlds-label">Saved worlds</div>
+          <div id="world-list" class="world-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div id="topbar">
+        <div id="biome">Forest</div>
+        <div id="status">Day • 06:00</div>
+      </div>
+
+      <div id="crosshair" aria-hidden="true">
+        <span></span>
+      </div>
+
+      <div id="survival-status" aria-label="Survival status">
+        <div id="health-meter" class="survival-meter" role="img" aria-label="Health: 10 hearts"></div>
+        <div id="hunger-meter" class="survival-meter" role="img" aria-label="Hunger: 10 drumsticks"></div>
+      </div>
+
+      <div id="hotbar"></div>
+
+      <div id="inventory-panel" class="hidden">
+        <div class="inventory-header">
+          <span>Inventory</span>
+          <span>Press E to close</span>
+        </div>
+        <div id="inventory-grid" class="inventory-grid"></div>
+      </div>
+
+      <div id="crafting-panel" class="hidden">
+        <div class="inventory-header">
+          <span id="crafting-title">Crafting</span>
+          <button id="close-crafting" type="button" aria-label="Close crafting">×</button>
+        </div>
+        <div class="crafting-workspace">
+          <div class="crafting-main">
+            <section class="recipe-book" aria-label="Crafting tree">
+              <div class="crafting-section-title">Crafting Tree</div>
+              <div id="crafting-tree"></div>
+              <div id="recipe-list"></div>
+            </section>
+            <section class="crafting-station" aria-label="Crafting grid">
+              <div class="crafting-section-title" id="crafting-recipe-name">Select a recipe</div>
+              <div class="crafting-board">
+                <div id="craft-grid" class="craft-grid" aria-label="Recipe ingredients"></div>
+                <div class="craft-arrow" aria-hidden="true">➜</div>
+                <div id="craft-output" class="craft-output"></div>
+              </div>
+              <button id="craft-selected" type="button" disabled>Craft</button>
+            </section>
+          </div>
+          <section class="crafting-inventory" aria-label="Inventory">
+            <div class="crafting-section-title">Inventory</div>
+            <div id="armor-slots" class="armor-slots" aria-label="Equipped armor"></div>
+            <div id="crafting-inventory-grid"></div>
+          </section>
+        </div>
+      </div>
+
+      <div id="furnace-panel" class="hidden">
+        <div class="inventory-header">
+          <span>Furnace</span>
+          <button id="close-furnace" type="button" aria-label="Close furnace">×</button>
+        </div>
+        <div class="furnace-workspace">
+          <div class="furnace-slots">
+            <div class="furnace-slot-column">
+              <span>Input</span>
+              <div id="furnace-input" class="furnace-slot"></div>
+              <span>Fuel</span>
+              <div id="furnace-fuel" class="furnace-slot"></div>
+            </div>
+            <div class="furnace-arrow" aria-hidden="true">➜</div>
+            <div class="furnace-slot-column">
+              <span>Output</span>
+              <div id="furnace-output" class="furnace-slot"></div>
+            </div>
+          </div>
+          <div id="furnace-progress" class="furnace-progress" role="progressbar" aria-label="Smelting progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span></span>
+          </div>
+          <div id="furnace-recipes" class="furnace-recipes"></div>
+        </div>
+      </div>
+
+      <div id="death-screen" class="hidden" role="dialog" aria-modal="true" aria-labelledby="death-title">
+        <div class="death-card">
+          <h2 id="death-title">You died!</h2>
+          <p>Better luck next time.</p>
+          <div class="death-actions">
+            <button id="respawn-button" type="button">Respawn</button>
+            <button id="death-title-button" type="button" class="secondary">Title screen</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="message">
+        Click game to capture mouse • WASD move • Space jump • Shift sprint • 1-9 hotbar • E inventory (click an item to equip) • Scroll select • K craft • Hold left click to mine/punch • Right-click furnaces to smelt
+      </div>
+    </div>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
