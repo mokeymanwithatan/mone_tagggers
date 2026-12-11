@@ -33,10 +33,10 @@
       <!-- Sky -->
       <a-sky color="#a0c4ff"></a-sky>
 
-      <!-- Player -->
+      <!-- Player (Spawned on ground level: 0 1.6 0) -->
       <a-entity id="player"
                 camera look-controls wasd-controls
-                position="0 4 0"
+                position="0 1.6 0"
                 gorilla-movement="leftHand: #lhand; rightHand: #rhand"
                 gorilla-model="color: #8B4513">
         <a-entity id="lhand" oculus-touch-controls="hand: left" raycaster="objects: [key-button], [server-computer]"></a-entity>
@@ -67,14 +67,8 @@
       <a-cylinder color="#5c4033" radius="1.0" height="16" position="-10 8 12" static-body></a-cylinder>
       <a-cone color="#ffffff" radius-bottom="4.5" height="8" position="-10 16 12"></a-cone>
 
-      <!-- Central Structure (The Stump with an Exit Door) -->
-      <a-cylinder color="#5c4033" radius="3" height="10" position="0 5 0" static-body></a-cylinder>
-      <a-box color="#3e2723" width="5" height="0.5" depth="5" position="0 8 0" static-body></a-box>
-      <!-- Exit Door Opening (Hole in the stump cylinder side at z = 3) -->
-      <a-box color="#1a0f0a" width="1.5" height="3" depth="0.2" position="0 1.5 2.9" static-body="false"></a-box>
-
-      <!-- Inside Stump: Server Computer & Keyboard UI -->
-      <a-entity position="0 8.2 -1.5">
+      <!-- Computer & Keyboard UI stationed on ground level -->
+      <a-entity position="0 0 -3">
         <!-- Computer Screen -->
         <a-box id="computer" position="0 1.2 0" color="#1a1a1a" depth="0.3" width="1.4" height="0.9" static-body>
           <a-text id="screen-text" value="[1: ROOM] [2: NAME] [3: COLOR]&#10;ACTIVE: ROOM&#10;------------------&#10;ROOM: ____&#10;NAME: Gorilla&#10;COLOR: #8B4513" position="0 0 0.16" align="center" color="#00ffcc" width="2.2"></a-text>
@@ -139,7 +133,7 @@
           </a-box>
           <a-box class="key-button" key-button="value: ENTER" position="0.30 0 0.15" width="0.22" height="0.05" depth="0.07" color="#009900">
             <a-text value="ENTER" position="0 0.02 0" align="center" width="0.8" color="#fff"></a-text>
-          </a-box>
+          </a-Box>
         </a-entity>
       </a-entity>
     </a-scene>
